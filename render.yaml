@@ -8,8 +8,8 @@ services:
     plan: free
     rootDir: backend
     # Include devDependencies so prisma CLI + typescript are available (NODE_ENV=production skips them otherwise).
-    # Migrate once at build (not on every start) so rolling deploys don't fight for the same Postgres advisory lock.
-    buildCommand: npm ci --include=dev && npm run db:generate && npx prisma migrate deploy && npm run build
+    buildCommand: npm ci --include=dev && npm run db:generate && npm run build
+    preDeployCommand: npx prisma migrate deploy
     startCommand: npm start
     envVars:
       - key: NODE_VERSION
