@@ -88,6 +88,17 @@ app.get("/api/check-user-prod", async (req, res) => {
   }
 });
 
+app.get("/api/fix-platform-owner", async (req, res) => {
+  try {
+    const result = await prisma.$executeRawUnsafe(
+      `UPDATE "User" SET role = 'SUPER_ADMIN'::"UserRole" WHERE role::text = 'PLATFORM_OWNER'`
+    );
+    res.json({ ok: true, rowsUpdated: result });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 app.get("/health/db", async (_req, res, next) => {
   try {
     await prisma.$queryRaw`SELECT 1`;
